@@ -28,10 +28,8 @@ void RestTemplate<RequestType, ResponseType>::addOption(CURLoption option,
 
 // Implement get, post, put, deleteRequest similarly
 template <typename RequestType, typename ResponseType>
-ResponseType RestTemplate<RequestType, ResponseType>::get(
-        const std::string& url,
-        const RequestType& request
-    ) {
+ResponseType RestTemplate<RequestType, ResponseType>::get(const std::string& url,
+                                                          const RequestType& request) {
     // Set up the CURL easy handle for a GET request
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
     curl_easy_setopt(curl, CURLOPT_HTTPGET, 1L);
@@ -43,10 +41,8 @@ ResponseType RestTemplate<RequestType, ResponseType>::get(
 }
 
 template <typename RequestType, typename ResponseType>
-ResponseType RestTemplate<RequestType, ResponseType>::post(
-        const std::string& url,
-        const RequestType& request
-    ) {
+ResponseType RestTemplate<RequestType, ResponseType>::post(const std::string& url,
+                                                           const RequestType& request) {
     // Set up the CURL easy handle for a POST request
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
     curl_easy_setopt(curl, CURLOPT_POST, 1L);
@@ -59,10 +55,8 @@ ResponseType RestTemplate<RequestType, ResponseType>::post(
 }
 
 template <typename RequestType, typename ResponseType>
-ResponseType RestTemplate<RequestType, ResponseType>::put(
-        const std::string& url,
-        const RequestType& request
-    ) {
+ResponseType RestTemplate<RequestType, ResponseType>::put(const std::string& url,
+                                                          const RequestType& request) {
     // Set up the CURL easy handle for a PUT request
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
     curl_easy_setopt(curl, CURLOPT_CUSTOMREQUEST, "PUT");
@@ -75,10 +69,8 @@ ResponseType RestTemplate<RequestType, ResponseType>::put(
 }
 
 template <typename RequestType, typename ResponseType>
-ResponseType RestTemplate<RequestType, ResponseType>::deleteRequest(
-        const std::string& url,
-        const RequestType& request
-    ) {
+ResponseType RestTemplate<RequestType, ResponseType>::deleteRequest(const std::string& url,
+                                                                    const RequestType& request) {
     // Set up the CURL easy handle for a DELETE request
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
     curl_easy_setopt(curl, CURLOPT_CUSTOMREQUEST, "DELETE");

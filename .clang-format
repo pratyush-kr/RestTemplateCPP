@@ -2,15 +2,9 @@ BasedOnStyle: LLVM
 IndentWidth: 4
 UseTab: Never
 ColumnLimit: 100
-AllowShortFunctionsOnASingleLine: Empty
+AllowShortFunctionsOnASingleLine: Inline
 PointerAlignment: Left
 BreakBeforeBraces: Attach
 SortIncludes: false
 SpacesBeforeTrailingComments: 1
 DerivePointerAlignment: false
-
-# 👇 Add these to improve function formatting
-AlwaysBreakAfterReturnType: AllowShortFunctionsOnASingleLine
-BreakBeforeFunctionDeclarationName: false
-BinPackParameters: false
-AlignAfterOpenBracket: Align

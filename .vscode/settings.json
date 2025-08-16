@@ -5,7 +5,8 @@
         "string": "cpp",
         "stdexcept": "cpp",
         "ostream": "cpp",
-        "iostream": "cpp"
+        "iostream": "cpp",
+        "*.tpp": "cpp"
     },
     "code-runner.executorMap": {
         "cpp": "cd $workspaceRoot && cmake -S . -B build && cmake --build build && ./build/bin/CythonRest"
