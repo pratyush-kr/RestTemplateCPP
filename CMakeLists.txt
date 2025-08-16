@@ -12,6 +12,39 @@ project(CythonRest VERSION 1.0)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
+include(FetchContent)
+
+include_directories(src/bindings)
+include_directories(src/headers)
+include_directories(src/impl)
+# include_directories(src/main)
+
+#fetch JSON CPP libraries
+FetchContent_Declare(
+  jsoncpp
+  GIT_REPOSITORY https://github.com/open-source-parsers/jsoncpp.git
+  GIT_TAG        1.9.5 # or another stable release
+)
+FetchContent_MakeAvailable(jsoncpp)
+
+# Link against the necessary libraries
+find_package(CURL REQUIRED)
+
+add_executable(RestTemplate src/headers/RestTemplate.h)
+target_link_libraries(
+  RestTemplate PRIVATE
+    CURL::libcurl
+    jsoncpp_lib
+)
+
 # Add your source files and targets here
-# Example:
 add_executable(CythonRest src/main.cpp)
+target_link_libraries(
+  CythonRest PRIVATE
+    CURL::libcurl 
+    jsoncpp_lib
+)
+target_sources(RestTemplate PRIVATE
+  src/main.cpp
+  src/headers/RestTemplate.h
+)

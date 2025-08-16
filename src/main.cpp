@@ -1,12 +1,7 @@
 #include <iostream>
-
-namespace std {
-    int main() {
-        cout << "Hello World" << endl;
-        return 0;
-    }
-};
+#include "RestTemplate.h"
 
 int main() {
-    return std::main();
+    std::cout << "Hello World" << std::endl;
+    return 0;
 }
