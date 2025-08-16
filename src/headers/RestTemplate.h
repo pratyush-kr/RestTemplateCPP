@@ -13,7 +13,7 @@ template <typename RequestType, typename ResponseType> class RestTemplate {
     RestTemplate();
     ~RestTemplate();
 
-    void addOption(CURLoption option, const std::string& value);
+    void addOption(CURLoption option, const auto& value);
 
     ResponseType get(const std::string& url, const RequestType& request,
                      const std::map<std::string, std::string>& headers = {});

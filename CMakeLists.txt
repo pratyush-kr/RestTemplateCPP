@@ -9,7 +9,7 @@ project(CythonRest VERSION 1.0)
 # No need to set output directories unless you want to customize further
 
 # Example: Set C++ standard (optional)
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
 include(FetchContent)

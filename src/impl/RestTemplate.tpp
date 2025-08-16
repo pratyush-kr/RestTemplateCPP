@@ -18,7 +18,8 @@ RestTemplate<RequestType, ResponseType>::~RestTemplate() {
     if (curl) {
         curl_easy_cleanup(curl);
     } else {
-        throw std::runtime_error("CURL handle is not initialized, unable to clean");
+        std::cerr << "CURL handle is not initialized, cannot clean up." << std::endl;
+        // throw std::runtime_error("CURL handle is not initialized, unable to clean");
     }
 }
 
@@ -32,10 +33,14 @@ RestTemplate<RequestType, ResponseType>::RestTemplate() {
 }
 
 template <typename RequestType, typename ResponseType>
-void RestTemplate<RequestType, ResponseType>::addOption(CURLoption option,
-                                                        const std::string& value) {
-    options[option] = value;
-    curl_easy_setopt(curl, option, value.c_str());
+void RestTemplate<RequestType, ResponseType>::addOption(CURLoption option, const auto& value) {
+    try {
+        options[option] = value;
+        curl_easy_setopt(curl, option, value);
+    } catch (const std::exception& e) {
+        std::cerr << "Error adding CURL option: " << e.what() << std::endl;
+        throw std::runtime_error("Failed to add CURL option");
+    }
 }
 
 template <typename RequestType, typename ResponseType>
