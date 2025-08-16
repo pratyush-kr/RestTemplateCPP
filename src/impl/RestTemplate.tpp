@@ -17,6 +17,8 @@ template <typename RequestType, typename ResponseType>
 RestTemplate<RequestType, ResponseType>::~RestTemplate() {
     if (curl) {
         curl_easy_cleanup(curl);
+    } else {
+        throw std::runtime_error("CURL handle is not initialized, unable to clean");
     }
 }
 
@@ -36,19 +38,55 @@ void RestTemplate<RequestType, ResponseType>::addOption(CURLoption option,
     curl_easy_setopt(curl, option, value.c_str());
 }
 
-// Implement get, post, put, deleteRequest similarly
 template <typename RequestType, typename ResponseType>
 ResponseType
 RestTemplate<RequestType, ResponseType>::get(const std::string& url, const RequestType& request,
                                              const std::map<std::string, std::string>& headers) {
-    // Set up the CURL easy handle for a GET request
+    if (!curl) {
+        throw std::runtime_error("CURL handle is not initialized");
+    }
+
+    // Set URL and HTTP GET
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
     curl_easy_setopt(curl, CURLOPT_HTTPGET, 1L);
 
-    // Perform the request and handle the response
-    // ...
+    // Apply stored options
+    for (const auto& [opt, val] : options) {
+        curl_easy_setopt(curl, opt, val.c_str());
+    }
 
-    return ResponseType(); // Return the appropriate response
+    // Set headers
+    struct curl_slist* curl_headers = nullptr;
+    for (const auto& [key, value] : headers) {
+        std::string header = key + ": " + value;
+        curl_headers = curl_slist_append(curl_headers, header.c_str());
+    }
+    curl_easy_setopt(curl, CURLOPT_HTTPHEADER, curl_headers);
+
+    // Response buffer
+    std::string response_data;
+    curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
+    curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, write_callback);
+    curl_easy_setopt(curl, CURLOPT_WRITEDATA, &response_data);
+
+    // Perform the request
+    CURLcode res = curl_easy_perform(curl);
+    if (res != CURLE_OK) {
+        curl_slist_free_all(curl_headers);
+        throw std::runtime_error("CURL GET request failed: " +
+                                 std::string(curl_easy_strerror(res)));
+    }
+
+    // Clean up headers
+    curl_slist_free_all(curl_headers);
+    // std::cout << "Response: " << response_data << std::endl;
+    // Convert response_data to ResponseType
+    if constexpr (std::is_same<ResponseType, std::string>::value) {
+        return response_data;
+    } else {
+        // You can specialize this for JSON parsing, etc.
+        return ResponseType(response_data);
+    }
 }
 
 template <typename RequestType, typename ResponseType>

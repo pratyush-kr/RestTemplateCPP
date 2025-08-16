@@ -4,6 +4,6 @@
 int main() {
     std::cout << "Hello World" << std::endl;
     RestTemplate<std::string, std::string> restTemplate;
-    restTemplate.post("https://abc.com/");
+    restTemplate.get("https://google.com/", "");
     return 0;
 }
