@@ -2,11 +2,13 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Debug",
+            "name": "Python + C++ Debug",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/bin/CythonRest",
-            "args": [],
+            "program": "${workspaceFolder}/.venv/bin/python",
+            "args": [
+                "main.py"
+            ],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
             "environment": [],
@@ -21,6 +23,6 @@
                 }
             ],
             "preLaunchTask": "Make Build"
-        },
+        }
     ]
 }

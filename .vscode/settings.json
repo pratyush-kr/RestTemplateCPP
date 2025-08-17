@@ -86,5 +86,8 @@
         "**/build": true
     },
     "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python3",
-    "python.terminal.activateEnvironment": true
+    "python.terminal.activateEnvironment": true,
+    "python.analysis.extraPaths": [
+        "build/lib"
+    ]
 }

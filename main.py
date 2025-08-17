@@ -1,4 +1,6 @@
-from build.bin.CythonRest import CythonRest
+from build.lib.RestTemplate import RestTemplate
 
-print(CythonRest.main("https://www.google.com", ""))
+rest_template = RestTemplate()
+
+print(rest_template.get("https://www.google.com", "", {}))
 

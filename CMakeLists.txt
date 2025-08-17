@@ -12,6 +12,8 @@ set(Python_INCLUDE_DIR "/usr/include/python3.9" CACHE PATH "" FORCE)
 set(Python_LIBRARY "/usr/lib/x86_64-linux-gnu/libpython3.9.so" CACHE FILEPATH "" FORCE)
 set(Python_FIND_STRATEGY "LOCATION" CACHE STRING "" FORCE)
 set(Python_FIND_IMPLEMENTATIONS "CPython" CACHE STRING "" FORCE)
+set(CMAKE_BUILD_TYPE Debug)
+set(CMAKE_CXX_FLAGS_DEBUG "-g -O0")
 
 include(FetchContent)
 
@@ -38,14 +40,22 @@ FetchContent_MakeAvailable(pybind11)
 # CURL
 find_package(CURL REQUIRED)
 
+pybind11_add_module(
+  RestTemplate
+  src/bindings/RestTemplateBindings.cpp
+)
+target_include_directories(RestTemplate PRIVATE /src/headers)
+target_link_libraries(RestTemplate PRIVATE pybind11::module CURL::libcurl jsoncpp_lib)
+
+
 # Targets
-add_executable(RestTemplate src/headers/RestTemplate.h)
-target_link_libraries(RestTemplate PRIVATE CURL::libcurl jsoncpp_lib)
+add_executable(RestTemplateHdr src/headers/RestTemplate.h)
+target_link_libraries(RestTemplateHdr PRIVATE CURL::libcurl jsoncpp_lib)
 
 add_executable(CythonRest src/main.cpp)
 target_link_libraries(CythonRest PRIVATE CURL::libcurl jsoncpp_lib)
 
-target_sources(RestTemplate PRIVATE
+target_sources(RestTemplateHdr PRIVATE
   src/main.cpp
   src/headers/RestTemplate.h
 )

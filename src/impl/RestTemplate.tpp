@@ -1,3 +1,4 @@
+#pragma once
 #include "RestTemplate.h"
 
 static size_t write_callback(void* contents, size_t size, size_t nmemb, void* userp) {

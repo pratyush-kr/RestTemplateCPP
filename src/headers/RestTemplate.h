@@ -2,6 +2,7 @@
 #include <string>
 #include <map>
 #include <curl/curl.h>
+#include <iostream>
 
 template <typename RequestType, typename ResponseType> class RestTemplate {
   private:
