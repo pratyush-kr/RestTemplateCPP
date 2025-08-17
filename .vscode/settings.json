@@ -79,7 +79,7 @@
     ],
     // Folder exclusions
     "files.exclude": {
-        "**/build": true,
+        "**/build": false,
         "**/.vscode": false
     },
     "search.exclude": {
