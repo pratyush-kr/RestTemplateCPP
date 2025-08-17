@@ -20,21 +20,7 @@
                     "ignoreFailures": true
                 }
             ],
-            "preLaunchTask": "Make Debug"
+            "preLaunchTask": "Make Build"
         },
-        {
-            "name": "Run",
-            "type": "cppdbg",
-            "request": "launch",
-            "program": "${workspaceFolder}/build/bin/CythonRest",
-            "args": [],
-            "stopAtEntry": false,
-            "cwd": "${workspaceFolder}",
-            "environment": [],
-            "externalConsole": false,
-            "MIMode": "gdb",
-            "miDebuggerPath": "/usr/bin/gdb",
-            "preLaunchTask": "Make Run"
-        }
     ]
 }
